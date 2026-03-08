@@ -85,10 +85,14 @@ export default function Hero() {
             {/* Floating Stats Badge */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1 }}
-              className="absolute -bottom-10 -left-10 z-20 bg-white p-6 rounded-2xl shadow-2xl border border-gray-100 max-w-xs animate-bounce"
-              style={{ animationDuration: '4s' }}
+              animate={{ opacity: 1, y: [0, -15, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 0.2
+              }}
+              className="absolute -bottom-10 -left-10 z-20 bg-white p-6 rounded-2xl shadow-2xl border border-gray-100 max-w-xs"
             >
               <h3 className="text-brand-dark font-heading text-xl font-bold mb-2">Over {tenant.stats.homesProtected} homes protected</h3>
               <div className="flex gap-1 mb-2">
@@ -99,10 +103,15 @@ export default function Hero() {
 
             {/* Floating Professional Badge */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 1.2 }}
-              className="absolute -top-6 -right-6 z-20 bg-brand-accent p-4 rounded-xl shadow-xl border border-white/20 flex items-center justify-center transform rotate-12"
+              initial={{ opacity: 0, x: 50, rotate: 12 }}
+              animate={{ opacity: 1, x: 0, rotate: [12, 16, 12], y: [0, -10, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1
+              }}
+              className="absolute -top-6 -right-6 z-20 bg-brand-accent p-4 rounded-xl shadow-xl border border-white/20 flex items-center justify-center transform"
             >
               <div className="text-white font-heading font-black text-center leading-tight tracking-widest">
                 <span className="text-3xl block">20+ YEARS</span>

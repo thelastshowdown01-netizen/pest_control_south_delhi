@@ -22,10 +22,28 @@ export default function Locations() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-heading font-black text-brand-dark mb-8 leading-tight max-w-3xl mx-auto"
+            className="text-4xl md:text-5xl font-heading font-black text-brand-dark mb-8 leading-tight max-w-4xl mx-auto"
             style={{ textWrap: 'balance' }}
           >
-            Pest-free homes at your doorstep in <span className="text-brand-accent whitespace-nowrap">{tenant.regionCities}</span>
+            Pest-free homes at your doorstep in <br />
+            <div className="flex justify-center flex-wrap gap-x-2 gap-y-4 text-brand-accent mt-4">
+              {tenant.regionCities.split(' · ').map((city, i, arr) => (
+                <motion.span
+                  key={i}
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    repeatType: 'mirror',
+                    ease: 'easeInOut',
+                    delay: i * 0.2
+                  }}
+                  className="whitespace-nowrap inline-block drop-shadow-sm"
+                >
+                  {city}{i < arr.length - 1 && <span className="text-brand-dark mx-3 md:mx-4 opacity-50">•</span>}
+                </motion.span>
+              ))}
+            </div>
           </motion.h2>
         </div>
 
