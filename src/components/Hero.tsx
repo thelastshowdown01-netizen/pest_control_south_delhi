@@ -69,18 +69,44 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2, type: "spring" }}
             className="lg:col-span-6 relative perspective-1000"
           >
-            {/* The Main Image Frame */}
-            <div className="relative z-10 rounded-2xl p-2 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform-gpu hover:rotate-y-[-5deg] hover:rotate-x-[5deg] transition-transform duration-700">
+            {/* The Main Image Frame with continuous floating */}
+            <motion.div
+              animate={{
+                y: [0, -20, 0],
+                rotateZ: [0, 1, -1, 0]
+              }}
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="relative z-10 rounded-2xl p-2 bg-gradient-to-br from-white/20 to-white/5 backdrop-blur-sm border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] transform-gpu hover:rotate-y-[-5deg] hover:rotate-x-[5deg] transition-transform duration-700"
+            >
               <img
                 src={tenant.heroImage}
                 alt="UTTAM Certified Professional"
-                className="w-full h-auto rounded-xl object-cover aspect-[4/3]"
+                className="w-full h-auto rounded-xl object-cover aspect-[4/3] pointer-events-none"
                 referrerPolicy="no-referrer"
               />
 
               {/* Overlay Gradient for readability of floating boxes */}
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent rounded-xl pointer-events-none"></div>
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-transparent to-transparent rounded-xl pointer-events-none"></div>
+
+              {/* Shimmer effect inside the frame */}
+              <motion.div
+                animate={{
+                  x: ["-100%", "200%"],
+                  opacity: [0, 1, 0]
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  repeatDelay: 5,
+                  ease: "easeInOut"
+                }}
+                className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 z-10 pointer-events-none"
+              />
+            </motion.div>
 
             {/* Floating Stats Badge */}
             <motion.div
